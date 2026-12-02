@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Projects Section — Matching portfolio.amanjag.dev Desktop & Mobile
+   1. Dual-device composite stage (Tablet + overlapping Mobile real screenshots)
+   2. Side arrows on md+, inline title-row arrows on mobile (<768px)
+   3. Rounded bordered thumbnail grid (auto-fit minmax(2rem, 1fr))
+   4. 7fr / 20fr active project details with metrics & Live/Case Study actions
+   ========================================================================== */
+
+.aman-projects-outer {
+  position: relative;
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  .aman-projects-outer {
+    margin-top: 48px;
+  }
+}
+
+/* Main Composite Stage (clickable to inspect/zoom) */
+.aman-stage-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.aman-stage-anim {
+  animation: amanZoomIn 450ms var(--ease-inertial);
+}
+
+@keyframes amanZoomIn {
+  from {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Desktop Left/Right Circular Arrows (hidden on <768px) */
+.aman-side-arrow-wrap {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.aman-side-arrow-wrap.left {
+  left: 12px;
+}
+
+.aman-side-arrow-wrap.right {
+  right: 12px;
+}
+
+@media (min-width: 768px) {
+  .aman-side-arrow-wrap {
+    display: flex;
+  }
+}
+
+@media (min-width: 1200px) {
+  .aman-side-arrow-wrap.left {
+    left: -76px;
+  }
+
+  .aman-side-arrow-wrap.right {
+    right: -76px;
+  }
+}
+
+.aman-side-arrow-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: none;
+  background-color: #3f3f46;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-spring), background 200ms ease;
+}
+
+.aman-side-arrow-btn:hover {
+  transform: scale(1.06);
+  background: var(--brand-gradient);
+}
+
+/* ==========================================================================
+   Dual-Device Composite Mockup (Tablet + Overlapping Mobile)
+   ========================================================================== */
+
+.dm-composite {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2086 / 1235;
+  container-type: inline-size;
+  user-select: none;
+}
+
+.dm-tablet-shell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 81%;
+  height: 92%;
+  padding: 1cqi;
+  border-radius: 3.4cqi;
+  background: #0a0a0a;
+  border: 0.25cqi solid #8d8d8d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.dm-tablet-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.9cqi;
+  overflow: hidden;
+  background: #18181b;
+}
+
+.dm-phone-shell {
+  position: absolute;
+  right: 1%;
+  bottom: 0;
+  width: 24.5%;
+  height: 82%;
+  padding: 0.7cqi;
+  border-radius: 3.2cqi;
+  background: #0a0a0a;
+  border: 0.25cqi solid #8d8d8d;
+  box-shadow: -12px 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+.dm-phone-notch {
+  position: absolute;
+  top: 2.1cqi;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: 0.75cqi;
+  border-radius: 9999px;
+  background: #09090b;
+  border: 0.1cqi solid #3f3f46;
+  z-index: 4;
+}
+
+.dm-phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 2.1cqi;
+  overflow: hidden;
+  background: #18181b;
+}
+
+.dm-real-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: fit;
+  object-position: top center;
+  display: block;
+}
+
+/* ==========================================================================
+   Bordered Thumbnail Strip (matching amanjag.dev desktop & mobile)
+   ========================================================================== */
+
+.aman-thumbs-tray {
+  margin-top: 16px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
+  align-items: center;
+  gap: 8px;
+  border-radius: 16px;
+  border: 2px solid #52525b;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 8px;
+}
+
+@media (min-width: 768px) {
+  .aman-thumbs-tray {
+    gap: 16px;
+    padding: 16px;
+  }
+}
+
+.aman-thumb-tile {
+  height: 40px;
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 2px;
+  background-color: #3f3f46;
+  transition: transform 200ms var(--ease-spring), background 200ms ease;
+}
+
+@media (min-width: 768px) {
+  .aman-thumb-tile {
+    height: 80px;
+    padding: 4px;
+  }
+}
+
+.aman-thumb-tile:hover {
+  transform: scale(1.05);
+}
+
+.aman-thumb-tile.is-active {
+  background: var(--brand-gradient);
+  transform: scale(1.05);
+}
+
+.aman-thumb-tile-inner {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #3f3f46;
+}
+
+.aman-thumb-tile.is-active .aman-thumb-tile-inner {
+  background: var(--brand-gradient);
+}
+
+@media (min-width: 768px) {
+  .aman-thumb-tile.is-active .aman-thumb-tile-inner {
+    background: #18181b;
+  }
+}
+
+.aman-thumb-preview-wrap {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 4px;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .aman-thumb-preview-wrap {
+    display: flex;
+  }
+}
+
+.aman-thumb-badge {
+  position: static;
+  z-index: 10;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #d4d4d8;
+}
+
+.aman-thumb-tile.is-active .aman-thumb-badge {
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .aman-thumb-badge {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    background-color: #3f3f46;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+
+  .aman-thumb-tile.is-active .aman-thumb-badge {
+    background: var(--brand-gradient);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Active Project Details Grid (7fr / 20fr) + Mobile Inline Arrows
+   ========================================================================== */
+
+.aman-project-details {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .aman-project-details {
+    margin-top: 56px;
+    grid-template-columns: 7fr 20fr;
+    gap: 56px;
+  }
+}
+
+.aman-project-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aman-project-title-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  letter-spacing: -0.02em;
+  color: var(--text-white);
+  margin: 0;
+}
+
+.aman-mobile-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .aman-mobile-arrows {
+    display: none;
+  }
+}
+
+.aman-mobile-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid #3f3f46;
+  background-color: #27272a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.aman-mobile-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.aman-project-metrics {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aman-metric-item {
+  padding-bottom: 8px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--text-body);
+}
+
+.aman-metric-item.has-divider {
+  border-bottom: 2px solid #52525b;
+}
+
+.aman-metric-value {
+  font-weight: 600;
+  color: var(--text-white);
+  margin-right: 6px;
+}
+
+.aman-project-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aman-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.aman-project-status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+}
+
+
+.aman-project-status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+}

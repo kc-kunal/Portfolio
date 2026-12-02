@@ -1,0 +1,612 @@
+/* ==========================================================================
+   Global Styles & Motion Primitives
+   - Layout & Dark System: portfolio.amanjag.dev
+   - Scroll Mechanics & Wipe Curves: wodniack.dev
+   - Hover Stamps, Row Nudge & Delayed Pop: patrickheng.com
+   - Running Border Pill Buttons: prajjo.com
+   ========================================================================== */
+
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 48px;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--brand-amber);
+  color: #131313;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-pink);
+}
+
+/* ==========================================================================
+   Core Layout Primitives (amanjag.dev max-w-5xl & 1fr 2fr grid)
+   ========================================================================== */
+
+.aman-root {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  position: relative;
+}
+
+.aman-container {
+  max-width: 1024px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (min-width: 1024px) {
+  .aman-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.aman-section {
+  margin-top: 80px;
+}
+
+@media (min-width: 768px) {
+  .aman-section {
+    margin-top: 128px;
+  }
+}
+
+.aman-grid-asymmetric {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  .aman-grid-asymmetric {
+    grid-template-columns: 1fr 2fr;
+    margin-top: 48px;
+  }
+}
+
+/* Typography Helpers */
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.aman-section-h3 {
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  line-height: 2.55rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--text-white);
+  margin: 16px 0 0 0;
+}
+
+@media (min-width: 768px) {
+  .aman-section-h3 {
+    font-size: 2.4rem;
+    line-height: 3.05rem;
+  }
+}
+
+.aman-lead {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--text-white);
+  margin: 0;
+}
+
+.aman-lead-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: var(--text-white);
+}
+
+.aman-body {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--text-body);
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Gradient Border Buttons (amanjag.dev)
+   ========================================================================== */
+
+.aman-grad-border-btn {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-gradient);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-default), filter 200ms var(--ease-default);
+}
+
+.aman-grad-border-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.aman-grad-border-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background-color: var(--bg-inner);
+  color: var(--text-white);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 200ms var(--ease-default), color 200ms var(--ease-default);
+}
+
+.aman-grad-border-btn:hover .aman-grad-border-inner {
+  background-color: transparent;
+  color: var(--text-white);
+}
+
+.aman-solid-grad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-gradient);
+  color: var(--text-white);
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-default), filter 200ms var(--ease-default);
+}
+
+.aman-solid-grad-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  color: var(--text-white);
+}
+
+.aman-zinc-border-btn {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: var(--border-zinc-600);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 200ms var(--ease-default), transform 150ms var(--ease-default);
+}
+
+.aman-zinc-border-btn:hover {
+  background: var(--brand-gradient);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Running Border Pill Button (prajjo.com 3-layer conic-gradient spin)
+   ========================================================================== */
+
+.prajjo-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--radius-full);
+  padding: 2px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.prajjo-btn-spinner {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  width: 100%;
+  height: 100%;
+  animation: prajjo-border-spin 4s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Centered square beam option so conic sweep hugs left/right pill caps too */
+.prajjo-btn-spinner::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+}
+
+.prajjo-btn-wrap--brand .prajjo-btn-spinner::before {
+  background-image: conic-gradient(from 0deg,
+      #3b82f6 0deg,
+      #f53d90 70deg,
+      transparent 130deg,
+      transparent 210deg,
+      #8b3cfd 280deg,
+      #3b82f6 360deg);
+}
+
+.prajjo-btn-wrap--whatsapp .prajjo-btn-spinner::before {
+  background-image: conic-gradient(from 0deg,
+      #10b981 0deg,
+      #8dc9a5 75deg,
+      transparent 140deg,
+      transparent 220deg,
+      #0c6d38 290deg,
+      #10b981 360deg);
+}
+
+.prajjo-btn-inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-default);
+}
+
+.prajjo-btn-inner--brand {
+  background-color: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+}
+
+.prajjo-btn-inner--brand:hover {
+  background: linear-gradient(to right, #f53d90, #8b3cfd);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.prajjo-btn-inner--whatsapp {
+  background-color: #071f14;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #d1fae5;
+}
+
+.prajjo-btn-inner--whatsapp:hover {
+  background-color: #16a34a;
+  border-color: #8dc9a5;
+  color: #ffffff;
+}
+
+@keyframes prajjo-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Patrick Heng Signature Hover Effects (patrickheng.com)
+   1. Skewed Spring Highlight Stamp (::before)
+   2. Active Underline (::after)
+   3. Row 10px Nudge
+   4. Delayed Pop-out Secondary Badge
+   ========================================================================== */
+
+.patrick-stamp {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  transition: color 0.2s ease-out;
+}
+
+.patrick-stamp::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -2px;
+  width: calc(100% + 12px);
+  height: calc(100% + 4px);
+  background: var(--brand-gradient);
+  border-radius: 3px;
+  transform: skewX(0deg) scaleY(0) rotate(10deg);
+  transform-origin: top;
+  transition: transform 0.2s var(--ease-expo);
+  z-index: -1;
+}
+
+.patrick-stamp--amber::before {
+  background: var(--brand-amber);
+}
+
+.patrick-stamp--white::before {
+  background: #ffffff;
+}
+
+.patrick-stamp--dark::before {
+  background: #27272a;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .patrick-stamp:not(.is-active):hover::before {
+    transform: skewX(-3deg) scaleY(1) rotate(0deg);
+    transform-origin: bottom;
+    transition: transform 0.3s var(--ease-spring);
+  }
+
+  .patrick-stamp--amber:hover {
+    color: #131313 !important;
+  }
+
+  .patrick-stamp--white:hover {
+    color: #131313 !important;
+  }
+
+  .patrick-stamp:hover {
+    color: #ffffff;
+  }
+}
+
+/* Active link underline */
+.patrick-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: background 0.2s, opacity 0.8s, transform 0.7s var(--ease-expo);
+  z-index: -1;
+}
+
+.patrick-underline.is-active::after {
+  opacity: 0.65;
+  transform: scaleX(1);
+}
+
+/* Delayed Pop-out Secondary Badge (like patrickheng credits/mail tooltip) */
+.patrick-pop-trigger {
+  position: relative;
+}
+
+.patrick-pop-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--brand-amber);
+  color: #131313;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0) rotate(20deg) translate3d(-5px, 16px, 0);
+  transition: transform 0.2s var(--ease-nudge), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .patrick-pop-trigger:hover .patrick-pop-badge,
+  .patrick-pop-badge.is-visible {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translate3d(0, 0, 0);
+    transition: transform 0.3s var(--ease-spring) 0.1s, opacity 0.2s ease 0.1s;
+  }
+}
+
+/* ==========================================================================
+   Wodniack Scroll Animations (wodniack.dev)
+   - Clip-path horizontal wipes
+   - 3D perspective stage driven by CSS --scroll-progress / --offset-y
+   - Binary & slash separator strip
+   ========================================================================== */
+
+.wodniack-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.7s var(--ease-inertial), transform 0.8s var(--ease-inertial);
+  will-change: opacity, transform;
+}
+
+.wodniack-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.wodniack-wipe {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.2;
+  transform: translate3d(-18px, 0, 0);
+  transition:
+    clip-path 0.85s var(--ease-snap),
+    opacity 0.55s var(--ease-inertial),
+    transform 0.85s var(--ease-inertial);
+  will-change: clip-path, transform, opacity;
+}
+
+.wodniack-wipe.is-revealed {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.wodniack-delay-1 {
+  transition-delay: 80ms;
+}
+
+.wodniack-delay-2 {
+  transition-delay: 160ms;
+}
+
+.wodniack-delay-3 {
+  transition-delay: 240ms;
+}
+
+/* Scroll-driven geometric emblem tilt via --offset-y */
+.wodniack-emblem {
+  display: inline-flex;
+  transform: translate3d(0, calc(var(--offset-y, 0px) * -0.04), 0) rotate(calc(var(--scroll-progress, 0) * 14deg));
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+/* Scroll-driven 3D cylindrical depth on active stage */
+.wodniack-stage-3d {
+  perspective: 64rem;
+}
+
+.wodniack-stage-card {
+  --head: calc((var(--scroll-progress, 0.5) - 0.5) * -2);
+  --ahead: calc(var(--head) * var(--head));
+  transform:
+    rotateY(calc(var(--head) * -4deg)) translate3d(0, calc(var(--ahead) * 8px), calc(var(--ahead) * -28px));
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* Wodniack Technical Binary & Slash Separator */
+.wodniack-separator {
+  max-width: 1024px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  color: #52525b;
+  overflow: hidden;
+  user-select: none;
+}
+
+@media (min-width: 1024px) {
+  .wodniack-separator {
+    padding: 0;
+  }
+}
+
+.wodniack-separator-bits {
+  display: inline-flex;
+  gap: 2px;
+  color: #71717a;
+}
+
+.wodniack-bit {
+  position: relative;
+  display: inline-block;
+  width: 0.7em;
+  height: 1.2em;
+  overflow: hidden;
+  color: transparent;
+}
+
+.wodniack-bit::before {
+  content: '01';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  line-height: 1.2em;
+  word-break: break-all;
+  color: #a1a1aa;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.25s var(--ease-snap);
+  will-change: transform;
+}
+
+.wodniack-bit.is-one::before {
+  transform: translate3d(0, -50%, 0);
+  color: var(--brand-pink);
+}
+
+.wodniack-separator-slashes {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 2px;
+  color: #27272a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prajjo-btn-spinner {
+    animation: none;
+  }
+
+  .wodniack-reveal,
+  .wodniack-wipe {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .wodniack-emblem,
+  .wodniack-stage-card {
+    transform: none !important;
+  }
+}

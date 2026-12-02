@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Header / Navbar (portfolio.amanjag.dev static max-w-5xl layout)
+   + Patrick Heng skewed spring highlight stamps on nav links
+   ========================================================================== */
+
+.aman-header {
+  max-width: 1024px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+  .aman-header {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.aman-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-white);
+}
+
+.aman-brand-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 4px 20px rgba(245, 61, 144, 0.28);
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms ease;
+}
+
+.aman-brand-logo-spinner {
+  position: absolute;
+  inset: -25%;
+  border-radius: 9999px;
+  background-image: conic-gradient(
+    from 0deg,
+    #f53d90 0deg,
+    #8b3cfd 110deg,
+    transparent 165deg,
+    transparent 205deg,
+    #8b3cfd 260deg,
+    #f53d90 360deg
+  );
+  animation: prajjo-border-spin 3.2s linear infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aman-brand-logo-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: #ebebeb;
+}
+
+.aman-brand:hover .aman-brand-logo-wrap {
+  transform: scale(1.06);
+  box-shadow: 0 6px 26px rgba(139, 60, 253, 0.42);
+}
+
+.aman-brand-logo-wrap .aman-brand-logo-img {
+  display: block;
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .aman-brand-logo-wrap .aman-brand-logo-img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aman-brand-logo-spinner {
+    animation: none;
+  }
+}
+
+.aman-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.aman-brand-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-white);
+  letter-spacing: -0.025em;
+}
+
+.aman-brand-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.aman-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.aman-nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-right: 16px;
+  color: var(--text-body);
+}
+
+@media (min-width: 768px) {
+  .aman-nav {
+    display: flex;
+  }
+}
+
+.aman-nav-link {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-lg);
+  color: var(--text-body);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 150ms var(--ease-default), color 150ms var(--ease-default);
+}
+
+.aman-nav-link:hover {
+  color: var(--text-white);
+}
+
+.aman-nav-contact-label {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .aman-nav-contact-label {
+    display: inline;
+  }
+}

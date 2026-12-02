@@ -1,0 +1,213 @@
+/* ==========================================================================
+   About, Quote Banners, Work Experience & Highlights (portfolio.amanjag.dev)
+   ========================================================================== */
+
+/* Social Square Buttons (44x44px with 2px gradient border) */
+.aman-social-squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.aman-social-square {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-gradient);
+  text-decoration: none;
+  transition: transform 200ms var(--ease-spring);
+}
+
+.aman-social-square:hover {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+.aman-social-square-inner {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background-color: var(--bg-inner);
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color 200ms var(--ease-default);
+}
+
+.aman-social-square:hover .aman-social-square-inner {
+  background-color: transparent;
+}
+
+/* Full-Bleed Contrast Quote Banners (amanjag.dev #banner & #highlights) */
+.aman-banner-gradient {
+  width: 100%;
+  margin-top: 80px;
+  padding: 48px 0;
+  background: var(--brand-gradient);
+  color: var(--text-white);
+}
+
+.aman-banner-white {
+  width: 100%;
+  margin-top: 80px;
+  padding: 48px 0;
+  background: #ffffff;
+  color: #000000;
+}
+
+@media (min-width: 768px) {
+  .aman-banner-gradient,
+  .aman-banner-white {
+    margin-top: 128px;
+  }
+}
+
+.aman-banner-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .aman-banner-grid {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.aman-banner-quote-text {
+  font-size: 1.15rem;
+  line-height: 1.75rem;
+  margin: 0 0 12px 0;
+}
+
+.aman-banner-source-link {
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+
+/* Work Experience Timeline (dot + 2px vertical line) */
+.aman-exp-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.aman-exp-role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin: 0;
+}
+
+.aman-exp-company {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-body);
+  margin-top: 4px;
+}
+
+.aman-exp-timeline-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .aman-exp-timeline-wrap {
+    margin-top: 32px;
+  }
+}
+
+.aman-exp-line-col {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+}
+
+@media (min-width: 768px) {
+  .aman-exp-line-col {
+    display: flex;
+  }
+}
+
+.aman-exp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--text-body);
+  flex-shrink: 0;
+}
+
+.aman-exp-vline {
+  width: 2px;
+  flex: 1;
+  min-height: 84px;
+  margin-top: 8px;
+  background-color: var(--border-zinc-500);
+}
+
+.aman-exp-period {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.aman-exp-right p {
+  font-size: 1rem;
+  line-height: 1.65rem;
+  color: var(--text-body);
+  margin: 0 0 16px 0;
+}
+
+.aman-exp-right p:last-child {
+  margin-bottom: 0;
+}
+
+/* Highlights / Achievements 3-Column Unboxed Grid */
+.aman-highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-top: 32px;
+}
+
+@media (min-width: 640px) {
+  .aman-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .aman-highlights-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 48px;
+  }
+}
+
+.aman-highlight-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin: 0 0 6px 0;
+}
+
+.aman-highlight-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0 0 10px 0;
+}
+
+.aman-highlight-detail {
+  font-size: 0.94rem;
+  line-height: 1.55rem;
+  color: var(--text-body);
+  margin: 0;
+}

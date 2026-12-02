@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Design Tokens — Dark Editorial Architecture (portfolio.amanjag.dev)
+   + Wodniack Scroll Easing & Patrick Heng Hover Physics
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Core Dark Palette (amanjag.dev) */
+  --bg-page: #0a0a0a;              /* neutral-950 */
+  --bg-inner: #09090b;             /* zinc-950 */
+  --bg-surface: #18181b;           /* zinc-900 */
+  --bg-elevated: #27272a;          /* zinc-800 */
+  --bg-inactive: #3f3f46;          /* zinc-700 */
+
+  /* Borders */
+  --border-zinc-700: #3f3f46;
+  --border-zinc-600: #52525b;
+  --border-zinc-500: #71717a;
+
+  /* Text Colors */
+  --text-white: #ffffff;
+  --text-body: #d4d4d8;            /* zinc-300 */
+  --text-muted: #a1a1aa;           /* zinc-400 */
+  --text-black: #000000;
+  --text-zinc-700: #3f3f46;
+
+  /* Brand Accents */
+  --brand-pink: #f53d90;
+  --brand-purple: #8b3cfd;
+  --brand-gradient: linear-gradient(to right, #f53d90, #8b3cfd);
+  --brand-amber: #fcac14;          /* patrickheng.com highlight */
+  --brand-sky: #38bdf8;
+  --brand-emerald: #10b981;
+  --focus-blue: #3b82f6;
+
+  /* Radii */
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Easing Curves (amanjag + wodniack + patrickheng) */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);   /* patrickheng back-out */
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);              /* patrickheng exit */
+  --ease-nudge: cubic-bezier(0.215, 0.61, 0.355, 1);        /* patrickheng row nudge */
+  --ease-snap: cubic-bezier(1, 0, 0, 1);                    /* wodniack digital wipe */
+  --ease-inertial: cubic-bezier(0.23, 1, 0.32, 1);          /* wodniack macro inertia */
+}

@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Skills Section (portfolio.amanjag.dev filter pills + 4-col Work Stack grid)
+   ========================================================================== */
+
+.aman-skills-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 36px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .aman-skills-row {
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    margin-top: 44px;
+  }
+}
+
+.aman-skills-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-white);
+  padding-top: 4px;
+}
+
+.aman-skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.aman-skill-pill {
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-elevated);
+  color: var(--text-body);
+  padding: 6px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 180ms var(--ease-default), color 180ms var(--ease-default), transform 180ms var(--ease-spring);
+}
+
+.aman-skill-pill:hover {
+  background: var(--brand-gradient);
+  color: var(--text-white);
+  transform: translateY(-1px);
+}
+
+.aman-skill-pill.is-active {
+  background: var(--brand-gradient);
+  color: var(--text-white);
+}
+
+/* Work Stack Grid (grid-cols-2 sm:grid-cols-3 md:grid-cols-4) */
+.aman-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .aman-stack-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .aman-stack-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.aman-stack-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 8px;
+  border-bottom: 4px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  transition:
+    color 200ms var(--ease-default),
+    border-color 200ms var(--ease-default),
+    transform 200ms var(--ease-nudge);
+}
+
+.aman-stack-item i {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Highlighted matching items when a category is selected */
+.aman-stack-item.is-highlighted {
+  color: var(--text-white);
+  border-bottom-color: var(--border-zinc-600);
+}
+
+.aman-stack-item.is-dimmed {
+  color: #52525b;
+}
+
+/* Patrick Heng subtle row nudge on hover */
+@media (hover: hover) and (pointer: fine) {
+  .aman-stack-item:hover {
+    color: var(--text-white);
+    transform: translate3d(6px, 0, 0);
+  }
+}

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Hero Section (portfolio.amanjag.dev two-part hero)
+   + Running Border Pill CTA Buttons (prajjo.com)
+   ========================================================================== */
+
+.aman-hero {
+  max-width: 1024px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .aman-hero {
+    margin-top: 128px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .aman-hero {
+    padding: 0;
+  }
+}
+
+.aman-hero-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .aman-hero-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+.aman-hero-left {
+  max-width: 640px;
+}
+
+.aman-hero-h1 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-white);
+  margin: 0 0 20px 0;
+}
+
+@media (min-width: 768px) {
+  .aman-hero-h1 {
+    font-size: 3.75rem;
+  }
+}
+
+.aman-hero-h2 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  letter-spacing: -0.035em;
+  color: var(--text-white);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .aman-hero-h2 {
+    font-size: 3rem;
+    line-height: 54.2px;
+  }
+}
+
+.aman-hero-h2 .serif-amp {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.aman-hero-h2 .serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.aman-hero-right {
+  max-width: 384px;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--text-body);
+  margin: 0;
+}
+
+.aman-hero-right strong {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.aman-hero-cta-row {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 560px;
+}
+
+@media (min-width: 576px) {
+  .aman-hero-cta-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.aman-hero-sub-links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
