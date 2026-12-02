@@ -7,10 +7,23 @@
   max-width: 1024px;
   width: 100%;
   margin: 0 auto;
-  padding: 48px 24px 0;
+  padding: 20px 18px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+@media (min-width: 576px) {
+  .aman-header {
+    padding: 28px 24px 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .aman-header {
+    padding-top: 44px;
+  }
 }
 
 @media (min-width: 1024px) {

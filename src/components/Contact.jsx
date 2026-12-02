@@ -9,9 +9,14 @@ const MESSAGE_TEMPLATES = {
     'Hello Kunal, I would like to collaborate on a WordPress / PHP / React build.\n## Scope & Timeline:\n\n## Key Features Needed:'
 };
 
+const TARGET_EMAIL = 'kc9998008@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
+
 export default function Contact({ contactInfo, profile }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = () => {
@@ -22,11 +27,52 @@ export default function Contact({ contactInfo, profile }) {
     setTimeout(() => setCopiedEmail(false), 2200);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setSubmitted(true);
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
+
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          _replyto: formData.email.trim(),
+          _subject: `New Portfolio Inquiry from ${formData.name.trim()}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error(result.message || 'Unable to send message right now.');
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err.message ||
+          'Could not deliver via form service right now. You can send directly via your email app below.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  const mailtoFallbackHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${formData.name || 'Visitor'}`
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+  )}`;
 
   const hasTemplateMessage = formData.message.trim().length > 0;
 
@@ -119,16 +165,17 @@ export default function Contact({ contactInfo, profile }) {
             <div className="aman-contact-success mt-4">
               <div className="d-flex align-items-center gap-2 mb-1">
                 <i className="bi bi-check-circle-fill fs-5"></i>
-                <strong>Message Received!</strong>
+                <strong>Message Sent to {TARGET_EMAIL}!</strong>
               </div>
               <p className="mb-3" style={{ fontSize: '0.92rem' }}>
-                Thanks for reaching out, <strong>{formData.name}</strong>. I&apos;ll reply shortly via email or WhatsApp.
+                Thanks for reaching out, <strong>{formData.name}</strong>. Your message has been delivered and I&apos;ll reply shortly.
               </p>
               <button
                 type="button"
                 className="aman-template-chip"
                 onClick={() => {
                   setSubmitted(false);
+                  setSubmitError('');
                   setFormData({ name: '', email: '', message: '' });
                 }}
               >
@@ -144,6 +191,7 @@ export default function Contact({ contactInfo, profile }) {
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
                     required
                     className="aman-input"
@@ -159,6 +207,7 @@ export default function Contact({ contactInfo, profile }) {
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
                     required
                     className="aman-input"
@@ -175,6 +224,7 @@ export default function Contact({ contactInfo, profile }) {
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
                   required
                   className="aman-textarea"
                   placeholder="Tell me about your project or role..."
@@ -216,11 +266,27 @@ export default function Contact({ contactInfo, profile }) {
                 )}
               </div>
 
+              {submitError && (
+                <div className="aman-contact-error" role="alert">
+                  <div className="mb-2">{submitError}</div>
+                  <a
+                    href={mailtoFallbackHref}
+                    className="text-white text-decoration-underline fw-semibold"
+                  >
+                    Send directly via Email App ({TARGET_EMAIL}) &rarr;
+                  </a>
+                </div>
+              )}
+
               <div>
-                <button type="submit" className="aman-grad-border-btn">
+                <button
+                  type="submit"
+                  className="aman-grad-border-btn"
+                  disabled={submitting}
+                >
                   <span className="aman-grad-border-inner">
-                    <span>Send Message</span>
-                    <i className="bi bi-send-fill"></i>
+                    <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+                    <i className={`bi ${submitting ? 'bi-hourglass-split' : 'bi-send-fill'}`}></i>
                   </span>
                 </button>
               </div>

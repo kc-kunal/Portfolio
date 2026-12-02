@@ -5,8 +5,8 @@
 .aman-skills-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 36px;
+  gap: 12px;
+  margin-top: 24px;
   align-items: start;
 }
 
@@ -31,7 +31,7 @@
 .aman-skills-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .aman-skill-pill {
@@ -39,11 +39,21 @@
   border-radius: var(--radius-lg);
   background-color: var(--bg-elevated);
   color: var(--text-body);
-  padding: 6px 16px;
-  font-size: 0.95rem;
+  padding: 6px 12px;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition: background 180ms var(--ease-default), color 180ms var(--ease-default), transform 180ms var(--ease-spring);
+}
+
+@media (min-width: 576px) {
+  .aman-skills-pills {
+    gap: 10px;
+  }
+  .aman-skill-pill {
+    padding: 6px 16px;
+    font-size: 0.95rem;
+  }
 }
 
 .aman-skill-pill:hover {
@@ -61,12 +71,13 @@
 .aman-stack-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px 14px;
 }
 
 @media (min-width: 640px) {
   .aman-stack-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
@@ -79,15 +90,23 @@
 .aman-stack-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 6px 0 8px;
   border-bottom: 4px solid transparent;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
+  min-width: 0;
   transition:
     color 200ms var(--ease-default),
     border-color 200ms var(--ease-default),
     transform 200ms var(--ease-nudge);
+}
+
+@media (min-width: 576px) {
+  .aman-stack-item {
+    gap: 10px;
+    font-size: 0.92rem;
+  }
 }
 
 .aman-stack-item i {

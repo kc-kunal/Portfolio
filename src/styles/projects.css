@@ -179,16 +179,26 @@
    ========================================================================== */
 
 .aman-thumbs-tray {
-  margin-top: 16px;
+  margin-top: 14px;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(1.75rem, 1fr));
   align-items: center;
-  gap: 8px;
-  border-radius: 16px;
+  gap: 6px;
+  border-radius: 14px;
   border: 2px solid #52525b;
   background-color: rgba(255, 255, 255, 0.08);
-  padding: 8px;
+  padding: 6px;
+}
+
+@media (min-width: 576px) {
+  .aman-thumbs-tray {
+    margin-top: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(2rem, 1fr));
+    gap: 8px;
+    border-radius: 16px;
+    padding: 8px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -297,15 +307,15 @@
    ========================================================================== */
 
 .aman-project-details {
-  margin-top: 40px;
+  margin-top: 28px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px;
 }
 
 @media (min-width: 768px) {
   .aman-project-details {
-    margin-top: 56px;
+    margin-top: 52px;
     grid-template-columns: 7fr 20fr;
     gap: 56px;
   }
@@ -322,11 +332,18 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.875rem;
-  line-height: 2.25rem;
+  font-size: 1.55rem;
+  line-height: 1.95rem;
   letter-spacing: -0.02em;
   color: var(--text-white);
   margin: 0;
+}
+
+@media (min-width: 768px) {
+  .aman-project-title-serif {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
 }
 
 .aman-mobile-arrows {
@@ -362,17 +379,30 @@
 }
 
 .aman-project-metrics {
-  margin-top: 24px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
+@media (min-width: 768px) {
+  .aman-project-metrics {
+    margin-top: 24px;
+  }
+}
+
 .aman-metric-item {
   padding-bottom: 8px;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: 1.05rem;
+  line-height: 1.5rem;
   color: var(--text-body);
+}
+
+@media (min-width: 768px) {
+  .aman-metric-item {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
 }
 
 .aman-metric-item.has-divider {
@@ -388,7 +418,13 @@
 .aman-project-right {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .aman-project-right {
+    gap: 24px;
+  }
 }
 
 .aman-project-actions {
@@ -397,20 +433,6 @@
   align-items: center;
   gap: 8px;
 }
-
-.aman-project-status-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: #18181b;
-  border: 1px solid #3f3f46;
-  color: #a1a1aa;
-  font-size: 0.78rem;
-  font-family: var(--font-mono);
-}
-
 
 .aman-project-status-note {
   display: inline-flex;

@@ -14,7 +14,7 @@ export const PORTFOLIO_DATA = {
     careerStart: "February 2026",
     status: "Available for Full-time Roles & Freelance Projects",
     location: "Indore, India (and Remote)",
-    email: "Kc9998008@gmail.com",
+    email: "kc9998008@gmail.com",
     phone: "6264697004",
     whatsapp: "+91 6264697004",
     whatsappLink: "https://wa.me/916264697004",
@@ -355,7 +355,7 @@ export const PORTFOLIO_DATA = {
   },
 
   contactInfo: {
-    email: "Kc9998008@gmail.com",
+    email: "kc9998008@gmail.com",
     phone: "6264697004",
     whatsapp: "+91 6264697004",
     whatsappLink: "https://wa.me/916264697004",
