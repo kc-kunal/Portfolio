@@ -102,6 +102,72 @@ export const PORTFOLIO_DATA = {
       liveDemo: "https://s-s-cafe.pages.dev/"
     },
     {
+      id: "birds-and-bees",
+      title: "Birds & Bees Cafeto",
+      category: "React, 3D WebGL & Tailwind",
+      badge: "Live Production Site",
+      year: "2026",
+      image: "/assets/projects/birds-and-bees-desktop.png",
+      desktopImage: "/assets/projects/birds-and-bees-desktop.png",
+      desktopVideo: "/assets/projects/birds-and-bees-desktop.mp4",
+      mobileImage: "/assets/projects/birds-and-bees-mobile.png",
+      summary:
+        "Interactive 3D WebGL walkthrough and editorial garden-cafe showcase built for Birds & Bees Cafeto (Scheme 71, Indore) — featuring a scroll-driven cafe scene, layered berry shake splash animation, filterable pure-veg menu, gallery, FAQ accordion, and Google Maps visit guide.",
+      metrics: [
+        { value: "3D WebGL", label: "Interactive Cafe Walkthrough" },
+        { value: "Tailwind v4", label: "React 18 & Vite Build" }
+      ],
+      techStack: [
+        "React 18",
+        "Vite",
+        "Tailwind CSS v4",
+        "WebGL 3D Canvas",
+        "GitHub Pages"
+      ],
+      highlights: [
+        "Scroll-driven 3D WebGL cafe walkthrough transitioning through exterior, entrance, and courtyard",
+        "Signature Cold Bar section with multi-layer strawberry shake splash scroll animation",
+        "Category-filterable pure-veg menu highlights, 6-slide garden carousel, and filterable visual journal",
+        "4-item expandable FAQ accordion and Scheme 71 Indore Google Maps directions embed"
+      ],
+      role: "Frontend & Interactive 3D Developer",
+      impact: "Created an immersive garden-cafe digital walkthrough with smooth scroll choreography.",
+      liveDemo: "https://kc-kunal.github.io/Beards-and-bees-cafe/"
+    },
+    {
+      id: "neighbourhood-cafe",
+      title: "Neighbourhood Cafe",
+      category: "React, Vite & Tailwind v4",
+      badge: "Live Production Site",
+      year: "2026",
+      image: "/assets/projects/neighbourhood-cafe-desktop.png",
+      desktopImage: "/assets/projects/neighbourhood-cafe-desktop.png",
+      desktopVideo: "/assets/projects/neighbourhood-cafe-desktop.mp4",
+      mobileImage: "/assets/projects/neighbourhood-cafe-mobile.png",
+      summary:
+        "Editorial cafe website for Neighbourhood Cafe (Saket Nagar, Indore) — featuring an 18-layer exploded nachos bowl scroll hero, layered berry shake cold-bar animation, 6-card horizontal cafe experience glide, and filterable photography gallery hosted on Cloudflare Pages.",
+      metrics: [
+        { value: "18-Layer", label: "Exploded Hero Scroll Motion" },
+        { value: "Cloudflare", label: "React 18 & Tailwind v4" }
+      ],
+      techStack: [
+        "React 18",
+        "Vite",
+        "Tailwind CSS v4",
+        "Scroll Motion",
+        "Cloudflare Pages"
+      ],
+      highlights: [
+        "Hero showcasing an 18-layer exploded ceramic nachos bowl with scroll-reactive composition",
+        "Multi-layer berry milkshake cold-bar splash animation synchronized to vertical scroll",
+        "6-scene horizontal scroll-glide showcase highlighting space, espresso pours, and dishes",
+        "Filterable editorial WebP/JPG gallery and Saket Nagar Main Road directions embed"
+      ],
+      role: "Frontend & Motion Developer",
+      impact: "Delivered a tactile, scroll-driven editorial dining experience on Cloudflare Pages.",
+      liveDemo: "https://neighbourhood-cafe.pages.dev/"
+    },
+    {
       id: "hecsy",
       title: "HECSY Energy Platform",
       category: "WordPress & Beaver Builder",

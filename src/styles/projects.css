@@ -182,9 +182,9 @@
   margin-top: 14px;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(1.75rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(1.5rem, 1fr));
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border-radius: 14px;
   border: 2px solid #52525b;
   background-color: rgba(255, 255, 255, 0.08);
@@ -203,8 +203,8 @@
 
 @media (min-width: 768px) {
   .aman-thumbs-tray {
-    gap: 16px;
-    padding: 16px;
+    gap: 12px;
+    padding: 14px;
   }
 }
 
